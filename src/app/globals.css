@@ -726,3 +726,56 @@ button.term-dot:focus-visible {
     animation: none;
   }
 }
+
+/* ══ Tilt ═══════════════════════════════════════════════════
+   A picture card that gives under the pointer. Almost nothing
+   is here: the rotation, both gradients and the shadow are
+   written per frame from the pointer's position, and a rule
+   in this file that also had an opinion about any of them
+   would be a second author. What is left is the things that
+   are true whatever the pointer is doing. */
+.tlt {
+  position: relative;
+  /* Shrink-wraps whatever it is given rather than setting a
+     size, so the polaroid stays the thing that decides how
+     big the polaroid is. inline-flex and not inline-block:
+     the latter leaves a baseline descender under the card
+     and the drop shadow sits a few pixels off. */
+  display: inline-flex;
+  /* The frame is what the pointer is measured against and it
+     is deliberately the ONLY thing in here that never moves.
+     The perspective lives on it rather than on the card for
+     the usual reason: on the card itself, `perspective` is
+     applied per element and the vanishing point rides along
+     with the rotation instead of staying put in the room. */
+}
+
+.tlt-card {
+  /* In flow, not `absolute; inset: 0` — it is sized by the
+     polaroid inside it. Bencho's --surface-2 fill went with
+     the background-image and is gone with it: this element
+     paints nothing now, and a fill here would only show as a
+     ring in the --px margin around the print. Nor does it
+     clip — `overflow: hidden` would cut off the polaroid's
+     own --edge outline and its 8px offset shadow. The
+     picture is still cropped, by the frame it sits in. */
+  position: relative;
+  /* NO `will-change`. It would hold a composited layer for
+     every copy of this block on the wall, permanently, to
+     save one frame on a hover that may never come — the same
+     bookkeeping CLAUDE.md objects to for permanent rAF. The
+     browser promotes this on its own once the transform
+     starts moving. */
+}
+
+/* ── the dent and the rim ───────────────────────────────────
+   One element, two gradients, both placed from the pointer —
+   the dark one under it and the light one at its mirror. It
+   inherits the corner rather than being told one, so the knob
+   only has to reach the card. */
+.tlt-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}

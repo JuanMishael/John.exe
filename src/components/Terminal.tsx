@@ -32,7 +32,10 @@ const BANNER = [
 
 // Static replies. Anything that needs the router or the history lives in run().
 const REPLIES: Record<string, string[]> = {
-  whoami: ["john_calimoso — full-stack dev", "based in the philippines · .NET + React"],
+  whoami: [
+    "john_calimoso — full-stack dev",
+    "based in the philippines · loves to build and capture cool stuff",
+  ],
   about: [
     "several years between .NET backends and React front ends —",
     "enterprise telco platforms down to scrappy internal tools.",
@@ -78,6 +81,7 @@ export default function Terminal() {
             type="button"
             className="term-dot"
             style={{ background: "#febc2e" }}
+            data-glyph="−"
             onClick={() => setMax(false)}
             title="Restore"
             aria-label="Restore terminal"
@@ -86,16 +90,23 @@ export default function Terminal() {
             type="button"
             className="term-dot"
             style={{ background: "#28c840" }}
+            data-glyph="+"
             onClick={() => setMax(true)}
             title="Maximise"
             aria-label="Maximise terminal"
           />
-          <span className="term-name">terminal — {live ? "john.exe" : "zsh"}</span>
+          <span className="term-name">
+            terminal — {live ? "john.exe" : "zsh"}
+          </span>
         </div>
 
         {/* Remounting on exit resets the animation's internal timers cleanly, and
             client-side nav away from the page unmounts it anyway. */}
-        {live ? <Shell onExit={() => setLive(false)} /> : <Demo onStart={() => setLive(true)} />}
+        {live ? (
+          <Shell onExit={() => setLive(false)} />
+        ) : (
+          <Demo onStart={() => setLive(true)} />
+        )}
 
         <button
           type="button"
@@ -104,11 +115,13 @@ export default function Terminal() {
         >
           {live ? (
             <>
-              [ type <span style={{ color: "var(--term-fg)" }}>exit</span> to stop the ride ]
+              [ type <span style={{ color: "var(--term-fg)" }}>exit</span> to
+              stop the ride ]
             </>
           ) : (
             <>
-              [ press <span style={{ color: "var(--term-fg)" }}>ENTER</span> to take the wheel ]
+              [ press <span style={{ color: "var(--term-fg)" }}>ENTER</span> to
+              take the wheel ]
             </>
           )}
         </button>
@@ -164,7 +177,8 @@ function Demo({ onStart }: { onStart: () => void }) {
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key !== "Enter") return;
-      if ((e.target as Element | null)?.closest("a, button, input, dialog")) return;
+      if ((e.target as Element | null)?.closest("a, button, input, dialog"))
+        return;
       onStart();
     }
     document.addEventListener("keydown", onKey);
@@ -199,7 +213,8 @@ function Shell({ onExit }: { onExit: () => void }) {
   function run(raw: string) {
     const [cmd, ...rest] = raw.trim().split(/\s+/);
     const echo = `$ ${raw}`;
-    const out = (lines: string[]) => setHistory((h) => [...h, echo, ...lines, ""]);
+    const out = (lines: string[]) =>
+      setHistory((h) => [...h, echo, ...lines, ""]);
 
     if (!cmd) return setHistory((h) => [...h, echo]);
     blip(520);
@@ -221,18 +236,27 @@ function Shell({ onExit }: { onExit: () => void }) {
         const slug = rest[0];
         const project = PROJECTS.find((p) => p.slug === slug);
         if (!project) {
-          return out([slug ? `no project called \`${slug}\`` : "usage: open <slug>", "try `projects`"]);
+          return out([
+            slug ? `no project called \`${slug}\`` : "usage: open <slug>",
+            "try `projects`",
+          ]);
         }
         out([`opening ${project.name}…`]);
         return router.push(`/projects/${project.slug}`);
       }
       default:
-        return out(REPLIES[cmd] ?? [`command not found: ${cmd} — try \`help\``]);
+        return out(
+          REPLIES[cmd] ?? [`command not found: ${cmd} — try \`help\``],
+        );
     }
   }
 
   return (
-    <div className="term-screen" ref={screen} onClick={() => input.current?.focus()}>
+    <div
+      className="term-screen"
+      ref={screen}
+      onClick={() => input.current?.focus()}
+    >
       {history.map((line, i) => (
         <div key={i}>{line || " "}</div>
       ))}

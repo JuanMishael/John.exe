@@ -599,6 +599,42 @@ a {
 
 button.term-dot {
   cursor: pointer;
+  position: relative;
+}
+
+/* ── the glyphs, on hovering the BAR and not the dot ─────────
+   Which is what the real traffic lights do: point at any one
+   of them and all three say what they are, because the thing
+   you are deciding between is the set. Per-dot hover makes you
+   sweep the row to read it, and by then you have already
+   clicked something.
+
+   A character rather than another masked SVG: `.icon` is built
+   for the 12-unit pixel viewBox and these are 11px circles of
+   flat colour, so a plus and a minus in the body font cost one
+   rule instead of two more files in public/icons. */
+button.term-dot::after {
+  content: attr(data-glyph);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-body), monospace;
+  font-size: 12px;
+  line-height: 1;
+  /* ink on the dot's own colour, not --text: these three stay
+     macOS red/amber/green in both ramps, so the glyph has to
+     read against those and not against the page. */
+  color: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.1s steps(2);
+}
+
+/* focus-visible too, or the glyph is the one affordance a
+   keyboard never gets to see. */
+.term-bar:hover button.term-dot::after,
+button.term-dot:focus-visible::after {
+  opacity: 1;
 }
 
 button.term-dot:focus-visible {
@@ -720,6 +756,9 @@ button.term-dot:focus-visible {
     transform: none;
   }
   .switch::after {
+    transition: none;
+  }
+  button.term-dot::after {
     transition: none;
   }
   .blink {

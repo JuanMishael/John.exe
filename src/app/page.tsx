@@ -182,7 +182,8 @@ export default function Home() {
               href="mailto:johnmishaelparcal@gmail.com"
               className="btn btn-primary"
             >
-              [MAIL] johnmishaelparcal@gmail.com
+              <span className="icon icon-at" aria-hidden="true" />
+              johnmishaelparcal@gmail.com
             </a>
             <a
               href="https://www.linkedin.com/in/john-mishael-calimoso-148abb257/"
@@ -191,6 +192,7 @@ export default function Home() {
               className="btn btn-secondary"
             >
               [LINKEDIN]
+              <span className="icon icon-external" aria-hidden="true" />
             </a>
             <a
               href="https://github.com/JuanMishael"
@@ -199,6 +201,7 @@ export default function Home() {
               className="btn btn-secondary"
             >
               [GITHUB]
+              <span className="icon icon-external" aria-hidden="true" />
             </a>
             <a
               href="https://unsplash.com/@juan_ito"
@@ -207,6 +210,7 @@ export default function Home() {
               className="btn btn-secondary"
             >
               [UNSPLASH]
+              <span className="icon icon-external" aria-hidden="true" />
             </a>
           </div>
         </section>

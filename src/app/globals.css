@@ -243,10 +243,19 @@ a {
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px; /* only shows when the button carries an .icon */
   text-decoration: none;
   font-size: 19px;
   padding: 13px 20px;
+  overflow-wrap: anywhere; /* lets the email button fit a 360px phone */
+}
+
+/* pulled into the text's own height, so a button with an icon stands as tall
+   as one without */
+.btn .icon {
+  margin: -3px 0;
 }
 
 .btn-primary {
@@ -308,6 +317,23 @@ a {
 .icon-close {
   --icon: url(/icons/close.svg);
   width: 12px;
+  height: 12px;
+}
+
+/* From Pxlkit (pxlkit.xyz, credited in the footer). Drawn on a 16 grid, so
+   each is cropped to its own pixels and sized at 2px a cell — the scale the
+   12-unit icons get at 24px. Width and height follow each crop exactly. */
+.icon-at {
+  --icon: url(/icons/at-sign.svg);
+  width: 24px;
+  height: 22px;
+}
+/* 1px a cell, not 2: flattened to one colour its wide arrowhead read as a
+   quill at full size. Small and trailing, it reads as the usual "opens
+   elsewhere" marker. */
+.icon-external {
+  --icon: url(/icons/external-link.svg);
+  width: 14px;
   height: 12px;
 }
 

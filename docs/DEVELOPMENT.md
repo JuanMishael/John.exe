@@ -63,6 +63,11 @@ Everything hangs off `--px` (4px). Change it and the whole UI gets chunkier.
   themes. Sizes must be multiples of the 12-unit viewBox (12, 24, 36) — anything else
   lands rect edges on fractional pixels and softens them. Add one: drop the SVG in
   `public/icons/`, add `.icon-name { --icon: url(/icons/name.svg) }`.
+- **Pxlkit icons.** `at-sign` and `external-link` come from [Pxlkit](https://pxlkit.xyz),
+  converted to the same single-colour masks. They're drawn on a 16 grid, so each is
+  cropped to its own pixels and sized at 2px a cell instead of the 12-unit rule. Their
+  licence asks for two things: the "icons by Pxlkit" link in the footer, and the
+  copyright comment inside each SVG. Keep both if you add more.
 - **Fonts** — `.pixel` is Press Start 2P (headings only, it's unreadable in paragraphs);
   everything else is VT323 at 18–22px.
 

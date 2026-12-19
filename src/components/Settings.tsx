@@ -10,12 +10,13 @@ export default function Settings() {
   const wantsMusic = useRef(false);
   const [dusk, setDusk] = useState(false);
   const [vol, setVol] = useState(50);
-  const [musicVol, setMusicVol] = useState(30);
+  const [musicVol, setMusicVol] = useState(0);
 
   useEffect(() => {
     // Sync from the pre-hydration inline script in layout.tsx + stored settings.
     const storedVol = Number(localStorage.getItem("volume") ?? 50);
-    const storedMusic = Number(localStorage.getItem("musicVolume") ?? 30);
+    // off until the visitor turns it up — a portfolio gets opened in offices
+    const storedMusic = Number(localStorage.getItem("musicVolume") ?? 0);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setDusk(document.documentElement.getAttribute("data-theme") === "dusk");
     setVol(storedVol);

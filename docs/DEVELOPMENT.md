@@ -145,7 +145,7 @@ Not built yet, in rough order of "worth it".
   or Pong is a couple hundred lines and reuses `audio.ts` for the blips. Put it behind
   the easter egg rather than in the nav, so finding it is the reward. No game engine —
   a physics library for Pong is how a portfolio ends up with a 300KB bundle.
-- **Real screenshots for the rest of the projects.** Dialga and Vantor have them (see
+- **Real screenshots for the rest of the projects.** Market Pulse, Dialga and Vantor have them (see
   *Adding a project*); the others still show the striped placeholder.
 - **Photography grid** on `/about` — same story, the striped tiles are placeholders.
 

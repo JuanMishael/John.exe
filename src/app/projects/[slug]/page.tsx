@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Shots from "@/components/Shots";
 import { PROJECTS, getProject } from "@/lib/projects";
 
 export function generateStaticParams() {
@@ -49,15 +50,17 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         <div style={{ maxWidth: 880, margin: "0 auto", padding: "0 var(--gutter) 40px" }}>
           <div
             style={{
-              height: 320,
+              height: "clamp(220px, 60vw, 320px)", // phones fill a short frame on small screens
               position: "relative",
               overflow: "hidden",
-              background:
-                "repeating-linear-gradient(135deg, var(--stripe-a) 0px, var(--stripe-a) 12px, var(--stripe-b) 12px, var(--stripe-b) 24px)",
+              background: project.shots ? "var(--surface)" : "repeating-linear-gradient(135deg, var(--stripe-a) 0px, var(--stripe-a) 12px, var(--stripe-b) 12px, var(--stripe-b) 24px)",
               margin: "var(--px)",
               boxShadow: "var(--edge)",
             }}
           >
+            {project.shots ? (
+              <Shots shots={project.shots} sizes="(max-width: 880px) 45vw, 380px" />
+            ) : (
             <span
               style={{
                 position: "absolute",
@@ -71,6 +74,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             >
               SCREENSHOT.PNG // {project.name}
             </span>
+            )}
           </div>
         </div>
 

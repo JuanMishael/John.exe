@@ -42,7 +42,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div style={{ display: "flex", justifyContent: "center", alignItems: "flex-start" }}>
-            <PhotoFrame width={260} height={320} />
+            <PhotoFrame width={260} height={320} eager />
           </div>
         </section>
 

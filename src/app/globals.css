@@ -144,6 +144,21 @@ a {
   z-index: 20;
 }
 
+/* 10px of page colour under the bar, the same gutter the frame keeps on every
+   edge, so content scrolls away into it instead of butting against the bar.
+   z-index -1 puts it under the bar's own children: the active tab still runs
+   down into it, joined to the page. */
+.topbar::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: var(--bg);
+  z-index: -1;
+}
+
 /* own class, not `.topbar .win-bar` — the settings dialog lives inside this bar,
    so a descendant selector also restyled its title bar. */
 /* .win-bar.topbar-bar, not .topbar-bar: .win-bar is declared later in this file,
@@ -328,13 +343,17 @@ a {
   width: 24px;
   height: 22px;
 }
-/* 1px a cell, not 2: flattened to one colour its wide arrowhead read as a
-   quill at full size. Small and trailing, it reads as the usual "opens
-   elsewhere" marker. */
-.icon-external {
-  --icon: url(/icons/external-link.svg);
-  width: 14px;
-  height: 12px;
+/* Brand marks Pxlkit doesn't have: LinkedIn and GitHub from svgl, Unsplash from
+   Simple Icons. Vector, so no grid rule — crispEdges in each file steps the
+   outline at the pixel instead of smoothing it, without touching the shape. */
+.icon-linkedin {
+  --icon: url(/icons/linkedin.svg);
+}
+.icon-github {
+  --icon: url(/icons/github.svg);
+}
+.icon-unsplash {
+  --icon: url(/icons/unsplash.svg);
 }
 
 /* --- settings window --------------------------------------------------- */
@@ -866,6 +885,34 @@ button.term-dot:focus-visible {
   }
   .blink {
     animation: none;
+  }
+}
+
+/* --- scroll reveal ------------------------------------------------------
+   Cards, panels and the polaroid rise in from the bottom edge as they scroll
+   into view, instead of being sliced off by the frame, and sink back out when
+   scrolled back up. The animation runs on scroll position, not a clock, so the
+   reverse comes free and there is no JS. steps(4): it clicks up in 8px moves
+   like the rest of the kit. `translate`, not `transform`, so it adds to the
+   polaroid's tilt and the card's hover lift instead of replacing them.
+   Browsers without view timelines skip the block and just show everything. */
+@keyframes jc-reveal {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--px) * 8);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card,
+    .panel,
+    .photo-frame {
+      animation: jc-reveal steps(4) both;
+      /* after the shorthand, which would reset it */
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
   }
 }
 

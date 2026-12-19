@@ -1,3 +1,5 @@
+export type Shot = { src: string; alt: string };
+
 export type Project = {
   slug: string;
   name: string;
@@ -8,6 +10,8 @@ export type Project = {
   role: string;
   challenge: string;
   outcome: string;
+  /* optional — files live in public/projects/; without any, the striped placeholder shows */
+  shots?: Shot[];
 };
 
 export const PROJECTS: Project[] = [
@@ -50,6 +54,11 @@ export const PROJECTS: Project[] = [
     category: "MOBILE",
     blurb: "A time-tracking app for people who forget to start the timer.",
     tags: ["React Native", "Firebase"],
+    shots: [
+      { src: "/projects/dialga-activities.jpg", alt: "Dialga's activity list, each with total hours, sessions and average session length" },
+      { src: "/projects/dialga-new-activity.jpg", alt: "Creating an activity in Dialga: a name, an emoji icon, a colour and a category" },
+      { src: "/projects/dialga-detail.jpg", alt: "An activity's detail sheet in Dialga, with its stats and logged sessions" },
+    ],
     problem: "Most time trackers assume you remember to hit start — I never do.",
     role: "Solo build: React Native app, Firebase backend, all the UX.",
     challenge: "Designing reminders and quick-capture flows that feel helpful, not naggy.",
@@ -61,6 +70,10 @@ export const PROJECTS: Project[] = [
     category: "DESKTOP",
     blurb: "An Electron desktop tool wrapping a React front end around local workflows.",
     tags: ["Electron", "React", "Node.js"],
+    shots: [
+      { src: "/projects/vantor-main.png", alt: "VantorExtract's main screen: a drop zone for a .geojson file and a Process button" },
+      { src: "/projects/vantor-filters.png", alt: "VantorExtract's filters: satellite collections, ground resolution, cloud cover and a date range" },
+    ],
     problem: "A recurring local workflow needed a proper interface instead of scattered scripts.",
     role: "Built the Electron shell, the React UI, and the Node.js integration layer.",
     challenge: "Keeping the app feeling native — window behavior, file access, and performance — while shipping fast in web tech.",

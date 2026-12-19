@@ -22,7 +22,7 @@ src/
     projects/page.tsx      project index
     projects/[slug]/       case study, statically generated per project
     globals.css            palette, both themes, every shared class
-  components/              Nav, Footer, Terminal, ProjectCard, PhotoFrame, Settings
+  components/              Nav, Footer, Terminal, ProjectCard, PhotoFrame, TiltCard, Settings, Shots
   lib/
     projects.ts            project data + getProject()
     audio.ts               synthesised blips + chiptune
@@ -38,9 +38,8 @@ time. The whole site is HTML + JS on a CDN.
 **Zero runtime dependencies** beyond Next and React. Before reaching for a package,
 check whether the platform already does it — most of this site is proof that it does.
 
-**Server components by default.** Only four files are `"use client"`: `Settings`,
-`Terminal`, `PhotoFrame`, and anything that touches audio or `localStorage`. Keep it
-that way — if a component doesn't need state or events, it stays on the server.
+**Server components by default.** Only three files are `"use client"`: `Settings`,
+`Terminal` and `TiltCard`. Keep it that way — if a component doesn't need state or events, it stays on the server.
 
 **Styling is plain CSS.** Shared visual language (buttons, panels, tabs, the window
 chrome) lives in `globals.css` as classes. One-off layout — grid columns, spacing,
@@ -63,13 +62,22 @@ Everything hangs off `--px` (4px). Change it and the whole UI gets chunkier.
   themes. Sizes must be multiples of the 12-unit viewBox (12, 24, 36) — anything else
   lands rect edges on fractional pixels and softens them. Add one: drop the SVG in
   `public/icons/`, add `.icon-name { --icon: url(/icons/name.svg) }`.
-- **Pxlkit icons.** `at-sign` and `external-link` come from [Pxlkit](https://pxlkit.xyz),
-  converted to the same single-colour masks. They're drawn on a 16 grid, so each is
-  cropped to its own pixels and sized at 2px a cell instead of the 12-unit rule. Their
-  licence asks for two things: the "icons by Pxlkit" link in the footer, and the
+- **Pxlkit icons.** `at-sign` comes from [Pxlkit](https://pxlkit.xyz), converted to the
+  same single-colour mask. It's drawn on a 16 grid, so it's cropped to its own pixels
+  and sized at 2px a cell instead of the 12-unit rule. Check any new one in a single
+  colour before using it: their `external-link` lost its shape that way and was
+  dropped. The licence asks for two things: the "icons by Pxlkit" link in the footer, and the
   copyright comment inside each SVG. Keep both if you add more.
+- **Brand logos** (LinkedIn, GitHub, Unsplash) aren't in Pxlkit: the first two are from
+  [svgl](https://svgl.app), Unsplash from [Simple Icons](https://simpleicons.org). Same
+  mask treatment; they're vectors, so the 12-unit rule doesn't apply, and
+  `shape-rendering="crispEdges"` in each file keeps their edges stepped like the rest.
 - **Fonts** — `.pixel` is Press Start 2P (headings only, it's unreadable in paragraphs);
   everything else is VT323 at 18–22px.
+- **Scroll reveal** — `.card`, `.panel` and `.photo-frame` rise in from the bottom edge
+  on a CSS view timeline (`jc-reveal` in `globals.css`): pure CSS, reverses on scroll
+  up, skipped without browser support or with reduced motion. To give another
+  component the effect, add it to that selector.
 
 ## Theming
 
@@ -118,6 +126,11 @@ Append an entry to `PROJECTS` in [`src/lib/projects.ts`](../src/lib/projects.ts)
 on `/projects`, the featured slot on the home page (first three), and the case-study
 page at `/projects/<slug>` all come from it — nothing else to wire up.
 
+Screenshots are optional: drop the files in `public/projects/` and list them in the
+entry's `shots`, each with alt text. Phones and desktop windows can be mixed — each is
+fitted whole into an equal slot, on the card and on the case study. A project without
+any keeps the striped placeholder.
+
 Case studies render four panels in a fixed order: **problem → role → challenge →
 outcome**. Keep each to a couple of sentences; the layout assumes short.
 
@@ -132,8 +145,8 @@ Not built yet, in rough order of "worth it".
   or Pong is a couple hundred lines and reuses `audio.ts` for the blips. Put it behind
   the easter egg rather than in the nav, so finding it is the reward. No game engine —
   a physics library for Pong is how a portfolio ends up with a 300KB bundle.
-- **Real screenshots** in case studies, replacing the striped `SCREENSHOT.PNG`
-  placeholder. Use `next/image`.
+- **Real screenshots for the rest of the projects.** Dialga and Vantor have them (see
+  *Adding a project*); the others still show the striped placeholder.
 - **Photography grid** on `/about` — same story, the striped tiles are placeholders.
 
 ### Tech worth adding (and not)

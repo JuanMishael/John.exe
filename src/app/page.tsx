@@ -191,8 +191,8 @@ export default function Home() {
               rel="noopener"
               className="btn btn-secondary"
             >
-              [LINKEDIN]
-              <span className="icon icon-external" aria-hidden="true" />
+              <span className="icon icon-linkedin" aria-hidden="true" />
+              LINKEDIN
             </a>
             <a
               href="https://github.com/JuanMishael"
@@ -200,8 +200,8 @@ export default function Home() {
               rel="noopener"
               className="btn btn-secondary"
             >
-              [GITHUB]
-              <span className="icon icon-external" aria-hidden="true" />
+              <span className="icon icon-github" aria-hidden="true" />
+              GITHUB
             </a>
             <a
               href="https://unsplash.com/@juan_ito"
@@ -209,8 +209,8 @@ export default function Home() {
               rel="noopener"
               className="btn btn-secondary"
             >
-              [UNSPLASH]
-              <span className="icon icon-external" aria-hidden="true" />
+              <span className="icon icon-unsplash" aria-hidden="true" />
+              UNSPLASH
             </a>
           </div>
         </section>

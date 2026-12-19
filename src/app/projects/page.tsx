@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Shots from "@/components/Shots";
 import { PROJECTS } from "@/lib/projects";
 
 export default function ProjectsPage() {
@@ -28,10 +29,12 @@ export default function ProjectsPage() {
                     height: 120,
                     position: "relative",
                     overflow: "hidden",
-                    background:
-                      "repeating-linear-gradient(45deg, var(--stripe-a) 0px, var(--stripe-a) 8px, var(--stripe-b) 8px, var(--stripe-b) 16px)",
+                    background: p.shots ? "var(--bg)" : "repeating-linear-gradient(45deg, var(--stripe-a) 0px, var(--stripe-a) 8px, var(--stripe-b) 8px, var(--stripe-b) 16px)",
                   }}
                 >
+                  {p.shots ? (
+                    <Shots shots={p.shots} sizes="(max-width: 720px) 30vw, 140px" decorative />
+                  ) : (
                   <span
                     style={{
                       position: "absolute",
@@ -45,6 +48,7 @@ export default function ProjectsPage() {
                   >
                     IMG_{i}.PNG // {p.name}
                   </span>
+                  )}
                 </div>
                 <div>
                   <div className="card-category" style={{ marginBottom: 8 }}>
